@@ -57,6 +57,7 @@ over the key.
 | placeholders | array\|null                 | null    | Overrides the list messages. Only `empty` is used.                                                                                       |
 | disabled     | bool                        | false   | Locks the input and the remove buttons. The value is not submitted.                                                                      |
 | readonly     | bool                        | false   | Locks the input and the remove buttons. The value is still submitted.                                                                    |
+| required     | bool                        | false   | Marks the label with a red asterisk. The browser blocks the submit only while there is no tag.                                           |
 
 ## Slots
 

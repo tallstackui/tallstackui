@@ -39,6 +39,7 @@ A numeric input component with increment/decrement buttons, configurable min/max
 | step        | int\|float                  | 1       | Increment/decrement step value. Values less than 1 enable decimal mode                                                             |
 | disabled    | bool                        | false   | Locks the input and both steppers. The value is not submitted.                                                                     |
 | readonly    | bool                        | false   | Locks the input and both steppers. The value is still submitted.                                                                   |
+| required    | bool                        | false   | Marks the label with a red asterisk and forwards `required` to the input.                                                          |
 
 ## Additional Options
 

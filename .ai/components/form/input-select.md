@@ -29,17 +29,18 @@ A combined text input with a native select dropdown side-by-side. Supports icons
 
 ## Attributes
 
-| Attribute  | Type                        | Default | Description                                                          |
-|------------|-----------------------------|---------|----------------------------------------------------------------------|
-| label      | string\|ComponentSlot\|null | null    | Label text displayed above the input                                 |
-| hint       | string\|ComponentSlot\|null | null    | Hint text displayed below the input                                  |
-| icon       | string\|null                | null    | Icon name displayed inside the input                                 |
-| clearable  | bool\|null                  | null    | Shows a clear button when the input has a value                      |
-| invalidate | bool\|null                  | null    | Prevents displaying validation error messages                        |
-| position   | string\|null                | 'left'  | Icon position: 'left' or 'right'                                     |
-| floating   | string\|null                | null    | Class(es) replacing the styled select panel's `min-w-72` width floor |
-| disabled   | bool                        | false   | Locks the input and the side slot. The value is not submitted.       |
-| readonly   | bool                        | false   | Locks the input and the side slot. The value is still submitted.     |
+| Attribute  | Type                        | Default | Description                                                               |
+|------------|-----------------------------|---------|---------------------------------------------------------------------------|
+| label      | string\|ComponentSlot\|null | null    | Label text displayed above the input                                      |
+| hint       | string\|ComponentSlot\|null | null    | Hint text displayed below the input                                       |
+| icon       | string\|null                | null    | Icon name displayed inside the input                                      |
+| clearable  | bool\|null                  | null    | Shows a clear button when the input has a value                           |
+| invalidate | bool\|null                  | null    | Prevents displaying validation error messages                             |
+| position   | string\|null                | 'left'  | Icon position: 'left' or 'right'                                          |
+| floating   | string\|null                | null    | Class(es) replacing the styled select panel's `min-w-72` width floor      |
+| disabled   | bool                        | false   | Locks the input and the side slot. The value is not submitted.            |
+| readonly   | bool                        | false   | Locks the input and the side slot. The value is still submitted.          |
+| required   | bool                        | false   | Marks the label with a red asterisk and forwards `required` to the input. |
 
 ## Slots
 

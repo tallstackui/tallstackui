@@ -70,6 +70,7 @@ A PIN/OTP input component that renders individual character boxes with automatic
 | smart      | bool\|null                  | null    | Enables smart paste: automatically distributes a pasted string across all pin boxes                                                                      |
 | disabled   | bool                        | false   | Locks every box and the clear button. The value is not submitted.                                                                                        |
 | readonly   | bool                        | false   | Locks every box and the clear button. The value is still submitted.                                                                                      |
+| required   | bool                        | false   | Marks the label with a red asterisk and forwards `required` to every box.                                                                                |
 | password   | bool\|null                  | null    | Renders every box as `type="password"`, so the typed characters are masked                                                                               |
 | separator  | bool\|string\|null          | null    | Renders a visual separator between the boxes. `true` uses `-`; a string (max 3 characters) replaces it. The separator never reaches the value            |
 | split      | int\|string\|array\|null    | null    | Box indexes followed by a separator: `2` gives `12-3456`, `2,4` or `[2, 4]` gives `12-34-56`. Defaults to the middle of the length. Requires `separator` |

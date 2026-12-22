@@ -71,6 +71,7 @@ same `name` can repeat on the page, in another form or as an array name such as
 | lazy         | int\|null               | null                                                | Minimum chars before the dropdown opens / a remote request is fired.                                                          |
 | disabled     | bool\|null              | null                                                | Locks the input and the dropdown. The value is not submitted.                                                                 |
 | readonly     | bool\|null              | null                                                | Locks the input and the dropdown. The value is still submitted.                                                               |
+| required     | bool                    | false                                               | Marks the label with a red asterisk and forwards `required` to the input.                                                     |
 | placeholders | array\|null             | merged from `trans('ts-ui::messages.autocomplete')` | Override translation strings (`empty`, `loading`, `default`).                                                                 |
 
 The component does **not** support `multiple`. Reach for `Form/Select/Styled` when multiple selection is required.

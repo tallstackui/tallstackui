@@ -32,6 +32,7 @@ A utility wrapper that provides consistent label positioning and error display a
 | alignment  | string\|null | 'middle' | Vertical alignment of the label and input: `'start'` or `'middle'` |
 | invalidate | bool\|null   | null     | Passes invalidate state through to the error sub-component         |
 | error      | bool         | false    | Enables Livewire validation error display below the input          |
+| required   | bool\|null   | false    | Renders the asterisk next to the label                             |
 
 ## Slots
 
@@ -61,3 +62,4 @@ TallStackUi::customize()
 | label.wrapper         | Label element flex and cursor styling        |
 | label.text            | Label text font size, weight, and color      |
 | label.error           | Error state text color applied to the label  |
+| label.asterisk        | Required asterisk rendered next to the label |

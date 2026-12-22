@@ -51,6 +51,7 @@ it.
 | typing-only | bool\|null                    | null    | When true, the rules floating panel only appears while typing (not on focus)                                                                            |
 | disabled    | bool                          | false   | Locks the input. The value is not submitted.                                                                                                            |
 | readonly    | bool                          | false   | Locks the input. The value is still submitted.                                                                                                          |
+| required    | bool                          | false   | Marks the label with a red asterisk and forwards `required` to the input.                                                                               |
 
 ## Alpine.js Events
 

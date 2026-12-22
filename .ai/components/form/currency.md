@@ -40,6 +40,7 @@ A currency input component that formats numeric values with locale-aware decimal
 | decimal    | bool\|null                  | null    | When true, sends the parsed decimal string (e.g. `"2000.00"`) — group separator stripped, decimal normalized to `.` |
 | disabled   | bool                        | false   | Locks the input. The value is not submitted.                                                                        |
 | readonly   | bool                        | false   | Locks the input. The value is still submitted.                                                                      |
+| required   | bool                        | false   | Marks the label with a red asterisk and forwards `required` to the input.                                           |
 
 ## Validation Constraints
 

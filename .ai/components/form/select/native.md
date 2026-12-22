@@ -38,6 +38,7 @@ A native HTML `<select>` component with support for simple arrays, key-value opt
 | grouped    | bool\|null        | null        | Enables optgroup rendering when option values are arrays                                                             |
 | disabled   | bool              | false       | Locks the select. The value is not submitted.                                                                        |
 | readonly   | bool              | false       | Locks the select. The value is still submitted.                                                                      |
+| required   | bool              | false       | Marks the label with a red asterisk and forwards `required` to the select.                                           |
 
 ## Slots
 
