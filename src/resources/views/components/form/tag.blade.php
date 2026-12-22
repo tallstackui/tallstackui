@@ -52,6 +52,7 @@
                    @endif
                    x-model="tag"
                    x-ref="input"
+                   @if ($attributes->get('required', false)) x-bind:required="!model?.length" @endif
                    enterkeyhint="done">
         </div>
         <button type="button"

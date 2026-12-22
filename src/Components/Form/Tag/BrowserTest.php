@@ -427,6 +427,48 @@ class BrowserTest extends BrowserTestCase
     }
 
     #[Test]
+    public function can_submit_a_required_field_once_it_holds_a_tag(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public bool $saved = false;
+
+            public ?array $tags = [];
+
+            public function render(): string
+            {
+                return <<<'HTML'
+                <div>
+                    <form wire:submit="save">
+                        <x-tag dusk="tags" wire:model="tags" label="Tags" required />
+
+                        <button type="submit" dusk="submit">Submit</button>
+                    </form>
+
+                    @if ($saved)
+                        <p>Saved</p>
+                    @endif
+                </div>
+                HTML;
+            }
+
+            public function save(): void
+            {
+                $this->saved = true;
+            }
+        })
+            ->waitForText('Tags')
+            ->assertAttribute('@tags', 'required', 'true')
+            ->type('@tags', 'laravel')
+            ->keys('@tags', WebDriverKeys::ENTER)
+            ->waitForText('laravel')
+            ->assertAttributeMissing('@tags', 'required')
+            ->click('@submit')
+            ->waitForText('Saved')
+            ->assertSee('Saved');
+    }
+
+    #[Test]
     public function can_use_events(): void
     {
         Livewire::visit(new class extends Component
