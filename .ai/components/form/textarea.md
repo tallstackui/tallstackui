@@ -35,6 +35,7 @@ A textarea component with optional manual resize, automatic height resizing, and
 | count       | bool\|null                  | false   | Shows a character counter below the textarea (pair with `maxlength` attribute) |
 | disabled    | bool                        | false   | Locks the textarea. The value is not submitted.                                |
 | readonly    | bool                        | false   | Locks the textarea. The value is still submitted.                              |
+| required    | bool                        | false   | Marks the label with a red asterisk and forwards `required` to the textarea.   |
 
 ## Validation Constraints
 

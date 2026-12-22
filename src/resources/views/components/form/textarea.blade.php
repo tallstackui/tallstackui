@@ -3,7 +3,7 @@
 @endphp
 
 <x-dynamic-component :component="TallStackUi::prefix('wrapper.input')" :$id :$property :$error :$label :$hint
-                     :$invalidate>
+                     :$invalidate :required="$attributes->get('required', false)">
     <div x-data="tallstackui_formTextArea(@js($resizeAuto), @js($customization['count.max']))">
         <div @class([
             $customization['input.wrapper'],

@@ -8,13 +8,19 @@
             <div @class($customization['wrapper.second.'.$alignment])>
                 @if ($label && $position === 'left')
                     <span @class([$customization['label.text'], $customization['label.error'] => $error, $customization['locked.text'] => $locked, $customization['label.spacing.left']])>
-                    {!! $label !!}
+                    {!! $word !!}
+                    @if ($asterisk)
+                        <span class="{{ $customization['label.asterisk'] }}">*</span>
+                    @endif
                 </span>
                 @endif
                 {!! $slot !!}
                 @if ($label && $position === 'right')
                     <span @class([$customization['label.text'], $customization['label.error'] => $error, $customization['locked.text'] => $locked, $customization['label.spacing.right']])>
-                    {!! $label !!}
+                    {!! $word !!}
+                    @if ($asterisk)
+                        <span class="{{ $customization['label.asterisk'] }}">*</span>
+                    @endif
                 </span>
                 @endif
             </div>

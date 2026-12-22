@@ -3,7 +3,7 @@
 @endphp
 
 <x-dynamic-component :component="TallStackUi::prefix('wrapper.radio')" :id="$attributes->get('id')" :$property :$error :$label :$position
-                     :$invalidate :$locked>
+                     :$invalidate :$locked :required="$attributes->get('required', false)">
     <div class="{{ $customization['wrapper'] }}">
         <input @if ($id) id="{{ $id }}" @endif type="checkbox" {{ $attributes->class([
             $customization['input.class'],

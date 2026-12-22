@@ -76,6 +76,7 @@ array, that JSON string or a comma separated string:
 | typeable        | bool\|null                  | false        | Allows typing the date directly into the input (see Typeable)                                                                         |
 | disabled        | bool                        | false        | Locks the input, the calendar and the clear button. The value is not submitted.                                                       |
 | readonly        | bool                        | false        | Locks the input, the calendar and the clear button. The value is still submitted.                                                     |
+| required        | bool                        | false        | Marks the label with a red asterisk and forwards `required` to the input.                                                             |
 
 ## Global Configuration
 

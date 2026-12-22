@@ -60,23 +60,24 @@ The pair reaches the server on `change` — when the thumb is released — rathe
 
 ## Attributes
 
-| Attribute  | Type                            | Default   | Description                                                                          |
-|------------|---------------------------------|-----------|--------------------------------------------------------------------------------------|
-| label      | string\|ComponentSlot\|null     | null      | Label text displayed above the range input                                           |
-| hint       | string\|ComponentSlot\|null     | null      | Hint text displayed below the range input                                            |
-| dual       | bool\|null                      | null      | Renders two thumbs, binding to a pair                                                |
-| min        | int\|float\|null                | null      | Lower boundary. Defaults to 0 in dual mode.                                          |
-| max        | int\|float\|null                | null      | Upper boundary. Defaults to 100 in dual mode.                                        |
-| step       | int\|float\|null                | null      | Increment. Defaults to 1 in dual mode.                                               |
-| value      | array\|int\|float\|string\|null | null      | Initial value, or pair in dual mode                                                  |
-| tooltip    | bool\|null                      | null      | Shows the dragged value above the thumb through the page tooltip balloon. Dual only. |
-| sm         | bool\|null                      | null      | Sets small size for the range slider                                                 |
-| md         | bool\|null                      | null      | Sets medium size for the range slider (default)                                      |
-| lg         | bool\|null                      | null      | Sets large size for the range slider                                                 |
-| color      | string\|null                    | 'primary' | Colour of the thumb and of the filled track                                          |
-| invalidate | bool\|null                      | null      | Prevents displaying validation error messages                                        |
-| disabled   | bool                            | false     | Locks the slider. The value is not submitted.                                        |
-| readonly   | bool                            | false     | Locks the slider. The value is still submitted.                                      |
+| Attribute  | Type                            | Default   | Description                                                                               |
+|------------|---------------------------------|-----------|-------------------------------------------------------------------------------------------|
+| label      | string\|ComponentSlot\|null     | null      | Label text displayed above the range input                                                |
+| hint       | string\|ComponentSlot\|null     | null      | Hint text displayed below the range input                                                 |
+| dual       | bool\|null                      | null      | Renders two thumbs, binding to a pair                                                     |
+| min        | int\|float\|null                | null      | Lower boundary. Defaults to 0 in dual mode.                                               |
+| max        | int\|float\|null                | null      | Upper boundary. Defaults to 100 in dual mode.                                             |
+| step       | int\|float\|null                | null      | Increment. Defaults to 1 in dual mode.                                                    |
+| value      | array\|int\|float\|string\|null | null      | Initial value, or pair in dual mode                                                       |
+| tooltip    | bool\|null                      | null      | Shows the dragged value above the thumb through the page tooltip balloon. Dual only.      |
+| sm         | bool\|null                      | null      | Sets small size for the range slider                                                      |
+| md         | bool\|null                      | null      | Sets medium size for the range slider (default)                                           |
+| lg         | bool\|null                      | null      | Sets large size for the range slider                                                      |
+| color      | string\|null                    | 'primary' | Colour of the thumb and of the filled track                                               |
+| invalidate | bool\|null                      | null      | Prevents displaying validation error messages                                             |
+| disabled   | bool                            | false     | Locks the slider. The value is not submitted.                                             |
+| readonly   | bool                            | false     | Locks the slider. The value is still submitted.                                           |
+| required   | bool                            | false     | Marks the label with a red asterisk. A slider always has a value, so nothing is enforced. |
 
 `tooltip` and an array `value` both require `dual` and throw otherwise.
 

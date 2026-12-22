@@ -40,6 +40,7 @@ A compact value cycler shaped like an input: a chevron button on each side and t
 | invalidate | bool\|null         | null        | Suppresses the validation error feedback                                                |
 | disabled   | attribute          | —           | Dims the control and freezes buttons, drag and keyboard                                 |
 | readonly   | attribute          | —           | Keeps the resting look but freezes buttons, drag and keyboard                           |
+| required   | attribute          | —           | Marks the label with a red asterisk                                                     |
 
 `preview` and `vertical` cannot be combined — the render throws.
 

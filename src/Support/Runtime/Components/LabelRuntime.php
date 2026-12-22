@@ -14,6 +14,6 @@ class LabelRuntime extends AbstractRuntime
             $text = str($text)->before(' *')->value();
         }
 
-        return ['word' => $text, 'asterisk' => $asterisk];
+        return ['word' => $text, 'asterisk' => $asterisk || $this->data('required')];
     }
 }

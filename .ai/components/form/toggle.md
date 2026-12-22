@@ -40,18 +40,19 @@ property and renders the same id.
 
 ## Attributes
 
-| Attribute  | Type                        | Default   | Description                                                           |
-|------------|-----------------------------|-----------|-----------------------------------------------------------------------|
-| label      | string\|ComponentSlot\|null | null      | Label text displayed next to the toggle                               |
-| xs         | string\|null                | null      | Sets extra-small size when present (any truthy value)                 |
-| sm         | string\|null                | null      | Sets small size when present (any truthy value)                       |
-| md         | string\|null                | null      | Sets medium size when present (any truthy value, this is the default) |
-| lg         | string\|null                | null      | Sets large size when present (any truthy value)                       |
-| position   | string\|null                | 'right'   | Label position relative to toggle: 'left' or 'right'                  |
-| color      | string\|null                | 'primary' | Color theme for the checked state                                     |
-| invalidate | bool\|null                  | null      | Prevents displaying validation error messages                         |
-| disabled   | bool                        | false     | Locks the toggle. The value is not submitted.                         |
-| readonly   | bool                        | false     | Locks the toggle. The value is still submitted.                       |
+| Attribute  | Type                        | Default   | Description                                                                |
+|------------|-----------------------------|-----------|----------------------------------------------------------------------------|
+| label      | string\|ComponentSlot\|null | null      | Label text displayed next to the toggle                                    |
+| xs         | string\|null                | null      | Sets extra-small size when present (any truthy value)                      |
+| sm         | string\|null                | null      | Sets small size when present (any truthy value)                            |
+| md         | string\|null                | null      | Sets medium size when present (any truthy value, this is the default)      |
+| lg         | string\|null                | null      | Sets large size when present (any truthy value)                            |
+| position   | string\|null                | 'right'   | Label position relative to toggle: 'left' or 'right'                       |
+| color      | string\|null                | 'primary' | Color theme for the checked state                                          |
+| invalidate | bool\|null                  | null      | Prevents displaying validation error messages                              |
+| disabled   | bool                        | false     | Locks the toggle. The value is not submitted.                              |
+| readonly   | bool                        | false     | Locks the toggle. The value is still submitted.                            |
+| required   | bool                        | false     | Marks the label with a red asterisk and forwards `required` to the toggle. |
 
 ## Soft Customization
 

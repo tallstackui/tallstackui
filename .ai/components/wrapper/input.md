@@ -23,15 +23,16 @@ A utility wrapper that provides consistent label, hint, and error display around
 
 ## Attributes
 
-| Attribute  | Type               | Default | Description                                                             |
-|------------|--------------------|---------|-------------------------------------------------------------------------|
-| property   | string\|null       | null    | Livewire property name used for error message display                   |
-| label      | slot\|string\|null | null    | Label text or custom label slot rendered above the input                |
-| id         | string\|null       | null    | HTML id linked to the label's `for` attribute                           |
-| hint       | string\|null       | null    | Help text displayed below the input (hidden when error is shown)        |
-| invalidate | bool\|null         | null    | Passes invalidate state through to label and error sub-components       |
-| error      | bool               | false   | Enables Livewire validation error display below the input               |
-| clearable  | bool\|null         | null    | Indicates clearable state (passed through for use by parent components) |
+| Attribute  | Type               | Default | Description                                                                |
+|------------|--------------------|---------|----------------------------------------------------------------------------|
+| property   | string\|null       | null    | Livewire property name used for error message display                      |
+| label      | slot\|string\|null | null    | Label text or custom label slot rendered above the input                   |
+| id         | string\|null       | null    | HTML id linked to the label's `for` attribute                              |
+| hint       | string\|null       | null    | Help text displayed below the input (hidden when error is shown)           |
+| invalidate | bool\|null         | null    | Passes invalidate state through to label and error sub-components          |
+| error      | bool               | false   | Enables Livewire validation error display below the input                  |
+| clearable  | bool\|null         | null    | Indicates clearable state (passed through for use by parent components)    |
+| required   | bool\|null         | false   | Passes the required state through to the label, which renders the asterisk |
 
 ## Slots
 

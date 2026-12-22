@@ -76,7 +76,7 @@ TallStackUi::customize()
 | Scope                        | Target           | Line(s) |
 |------------------------------|------------------|---------|
 | `form.autocomplete.input`    | `<x-input />`    | 22      |
-| `form.autocomplete.floating` | `<x-floating />` | 63      |
+| `form.autocomplete.floating` | `<x-floating />` | 64      |
 
 ### `form/checkbox/group`
 
@@ -149,7 +149,7 @@ TallStackUi::customize()
 
 | Scope               | Target           | Line(s) |
 |---------------------|------------------|---------|
-| `form.tag.floating` | `<x-floating />` | 71      |
+| `form.tag.floating` | `<x-floating />` | 72      |
 
 ### `form/time`
 
@@ -165,17 +165,17 @@ TallStackUi::customize()
 |------------------------|------------------|---------|
 | `form.upload.input`    | `<x-input />`    | 28      |
 | `form.upload.label`    | `<x-label />`    | 60      |
-| `form.upload.floating` | `<x-floating />` | 115     |
-| `form.upload.error`    | `<x-error />`    | 179     |
+| `form.upload.floating` | `<x-floating />` | 116     |
+| `form.upload.error`    | `<x-error />`    | 180     |
 
 ### `form/upload/async`
 
 | Scope                     | Target         | Line(s) |
 |---------------------------|----------------|---------|
 | `form.upload.async.label` | `<x-label />`  | 33      |
-| `form.upload.async.hint`  | `<x-hint />`   | 189     |
-| `form.upload.async.clear` | `<x-button />` | 198     |
-| `form.upload.async.send`  | `<x-button />` | 206     |
+| `form.upload.async.hint`  | `<x-hint />`   | 190     |
+| `form.upload.async.clear` | `<x-button />` | 199     |
+| `form.upload.async.send`  | `<x-button />` | 207     |
 
 ### `layout/sidebar/item`
 
@@ -201,9 +201,9 @@ TallStackUi::customize()
 
 | Scope                 | Target                | Line(s) |
 |-----------------------|-----------------------|---------|
-| `table.select-styled` | `<x-select.styled />` | 26, 34  |
-| `table.input`         | `<x-input />`         | 48, 56  |
-| `table.checkbox`      | `<x-checkbox />`      | 92, 167 |
+| `table.select-styled` | `<x-select.styled />` | 26, 35  |
+| `table.input`         | `<x-input />`         | 50, 58  |
+| `table.checkbox`      | `<x-checkbox />`      | 94, 169 |
 
 ### `wrapper/input`
 
@@ -217,7 +217,7 @@ TallStackUi::customize()
 
 | Scope                 | Target        | Line(s) |
 |-----------------------|---------------|---------|
-| `wrapper.radio.error` | `<x-error />` | 24      |
+| `wrapper.radio.error` | `<x-error />` | 30      |
 
 ## Stats
 

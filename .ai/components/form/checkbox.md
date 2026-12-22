@@ -49,18 +49,19 @@ it, rather than repeated under every one bound to it.
 
 ## Attributes
 
-| Attribute  | Type                        | Default   | Description                                                                 |
-|------------|-----------------------------|-----------|-----------------------------------------------------------------------------|
-| label      | string\|ComponentSlot\|null | null      | Label text displayed next to the checkbox                                   |
-| xs         | string\|null                | null      | Sets checkbox size to extra small when present                              |
-| sm         | string\|null                | null      | Sets checkbox size to small when present                                    |
-| md         | string\|null                | null      | Sets checkbox size to medium (default) when present                         |
-| lg         | string\|null                | null      | Sets checkbox size to large when present                                    |
-| position   | string\|null                | 'right'   | Label position relative to the checkbox: 'left' or 'right'                  |
-| color      | string\|null                | 'primary' | Color theme for the checkbox (e.g., 'primary', 'secondary', 'red', 'green') |
-| invalidate | bool\|null                  | null      | Prevents displaying validation error messages                               |
-| disabled   | bool                        | false     | Locks the checkbox. The value is not submitted.                             |
-| readonly   | bool                        | false     | Locks the checkbox. The value is still submitted.                           |
+| Attribute  | Type                        | Default   | Description                                                                  |
+|------------|-----------------------------|-----------|------------------------------------------------------------------------------|
+| label      | string\|ComponentSlot\|null | null      | Label text displayed next to the checkbox                                    |
+| xs         | string\|null                | null      | Sets checkbox size to extra small when present                               |
+| sm         | string\|null                | null      | Sets checkbox size to small when present                                     |
+| md         | string\|null                | null      | Sets checkbox size to medium (default) when present                          |
+| lg         | string\|null                | null      | Sets checkbox size to large when present                                     |
+| position   | string\|null                | 'right'   | Label position relative to the checkbox: 'left' or 'right'                   |
+| color      | string\|null                | 'primary' | Color theme for the checkbox (e.g., 'primary', 'secondary', 'red', 'green')  |
+| invalidate | bool\|null                  | null      | Prevents displaying validation error messages                                |
+| disabled   | bool                        | false     | Locks the checkbox. The value is not submitted.                              |
+| readonly   | bool                        | false     | Locks the checkbox. The value is still submitted.                            |
+| required   | bool                        | false     | Marks the label with a red asterisk and forwards `required` to the checkbox. |
 
 ## Colors
 

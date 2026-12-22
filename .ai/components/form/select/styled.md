@@ -41,7 +41,7 @@ A feature-rich styled select component built with Alpine.js, supporting single a
 | selectable   | array\|null         | []          | Resolved selectable keys used internally after parsing `select`                                                      |
 | placeholders | array\|null         | null        | Override default placeholder texts (keys: `default`, `search`, `empty`)                                              |
 | invalidate   | bool\|null          | null        | Prevents displaying validation error messages                                                                        |
-| required     | bool                | false       | Hides the clear button, making a selection mandatory                                                                 |
+| required     | bool                | false       | Marks the label with a red asterisk and hides the clear button, making a selection mandatory                         |
 | limit        | int\|null           | null        | Maximum number of selectable items in multiple mode                                                                  |
 | lazy         | int\|null           | null        | Number of options to display initially before lazy-loading more (minimum 10)                                         |
 | grouped      | bool\|null          | null        | Enables grouped option rendering                                                                                     |

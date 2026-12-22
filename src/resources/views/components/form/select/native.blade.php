@@ -4,7 +4,7 @@
 
 <div>
     @if ($label && !$side)
-        <x-dynamic-component :component="TallStackUi::prefix('label')" scope="form.select-native.label" :$label :$error />
+        <x-dynamic-component :component="TallStackUi::prefix('label')" scope="form.select-native.label" :$label :$error :required="$attributes->get('required', false)" />
     @endif
     <select {{ $attributes->except(['disabled', 'readonly'])->class([
             $customization['wrapper'],

@@ -212,6 +212,39 @@ Components paint the state through a `locked` soft customization block, applied 
 the template rather than through Tailwind's `disabled:` variant — that variant
 cannot match an element that is only `readonly`.
 
+## Required fields
+
+`required` on a form component renders a red asterisk next to its label. There is no
+option to turn on, and the label text needs no ` *`:
+
+```blade
+<x-input name="email" :label="__('Email address')" required />
+<x-select.styled :label="__('Country')" :options="$countries" required />
+<x-checkbox name="terms" :label="__('I agree to the terms')" required />
+<x-input name="email" :label="__('Email address')" :required="$mandatory" />
+```
+
+Appending ` *` to the label still works and is the way to show the asterisk on a field
+that is not `required`. With both, a single asterisk is rendered.
+
+Supported by `Input`, `Textarea`, `Password`, `Number`, `Currency`, `Color`,
+`Date`, `Time`, `Tag`, `Pin`, `Range`, `Checkbox`, `Toggle`, `Upload`,
+`Upload/Async`, `Autocomplete`, `Select/Native`, `Select/Styled`, `Input/Select`,
+`Swap`, `Signature`, `Editor`, `Label` and the `Checkbox`/`Radio` groups.
+
+Two cases render no asterisk. A single `Radio` is one option among many, so the mark
+belongs to `<x-radio.group required>`. A `label` slot of a component that renders its
+label above the field is output as given, so include `<x-label required>` in it when
+needed; `Checkbox` and `Toggle` slots do get the asterisk.
+
+The color comes from the `asterisk` block of the label, and from `label.asterisk` of
+the radio wrapper for `Checkbox` and `Toggle`:
+
+```php
+TallStackUi::customize()->form('label')->block('asterisk', 'text-orange-500');
+TallStackUi::customize()->wrapper('radio')->block('label.asterisk', 'text-orange-500');
+```
+
 ## Global Configuration
 
 Top-level keys in `config/tallstackui.php`, applying across components rather

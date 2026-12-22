@@ -28,6 +28,7 @@
                                              :options="$quantity"
                                              wire:model.live="{{ $filter['quantity'] }}"
                                              required
+                                             unmarked
                                              invalidate />
                     @else
                         <x-dynamic-component :component="TallStackUi::prefix('select.styled')"
@@ -36,6 +37,7 @@
                                              :options="$quantity"
                                              :value="$quantifying"
                                              required
+                                             unmarked
                                              invalidate />
                     @endif
                 </div>

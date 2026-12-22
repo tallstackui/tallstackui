@@ -33,6 +33,7 @@
                              scope="form.upload.async.label"
                              :id="$id"
                              :label="(string) $label"
+                             :required="$attributes->get('required', false)"
                              :error="$invalid['status']" />
     @endif
 

@@ -60,6 +60,7 @@
                                      scope="form.upload.label"
                                      :$id
                                      :$label
+                                     :required="$attributes->get('required', false)"
                                      x-on:click="$event.preventDefault()"
                                      :error="$invalid['status']" />
             @endif

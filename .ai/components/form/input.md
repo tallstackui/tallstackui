@@ -25,19 +25,20 @@ A versatile text input component with support for icons, prefix/suffix addons (t
 
 ## Attributes
 
-| Attribute   | Type                        | Default | Description                                                  |
-|-------------|-----------------------------|---------|--------------------------------------------------------------|
-| label       | string\|ComponentSlot\|null | null    | Label text displayed above the input                         |
-| hint        | string\|ComponentSlot\|null | null    | Hint text displayed below the input                          |
-| icon        | string\|null                | null    | Icon name displayed inside the input                         |
-| clearable   | bool\|null                  | null    | Shows a clear button when the input has a value              |
-| invalidate  | bool\|null                  | null    | Prevents displaying validation error messages for this input |
-| strip-zeros | bool\|null                  | null    | Strips leading zeros from the input value                    |
-| position    | string\|null                | 'left'  | Icon position: 'left' or 'right'                             |
-| prefix      | string\|ComponentSlot\|null | null    | Prefix content (text string or slot with button/component)   |
-| suffix      | string\|ComponentSlot\|null | null    | Suffix content (text string or slot with button/component)   |
-| disabled    | bool                        | false   | Locks the input. The value is not submitted.                 |
-| readonly    | bool                        | false   | Locks the input. The value is still submitted.               |
+| Attribute   | Type                        | Default | Description                                                               |
+|-------------|-----------------------------|---------|---------------------------------------------------------------------------|
+| label       | string\|ComponentSlot\|null | null    | Label text displayed above the input                                      |
+| hint        | string\|ComponentSlot\|null | null    | Hint text displayed below the input                                       |
+| icon        | string\|null                | null    | Icon name displayed inside the input                                      |
+| clearable   | bool\|null                  | null    | Shows a clear button when the input has a value                           |
+| invalidate  | bool\|null                  | null    | Prevents displaying validation error messages for this input              |
+| strip-zeros | bool\|null                  | null    | Strips leading zeros from the input value                                 |
+| position    | string\|null                | 'left'  | Icon position: 'left' or 'right'                                          |
+| prefix      | string\|ComponentSlot\|null | null    | Prefix content (text string or slot with button/component)                |
+| suffix      | string\|ComponentSlot\|null | null    | Suffix content (text string or slot with button/component)                |
+| disabled    | bool                        | false   | Locks the input. The value is not submitted.                              |
+| readonly    | bool                        | false   | Locks the input. The value is still submitted.                            |
+| required    | bool                        | false   | Marks the label with a red asterisk and forwards `required` to the input. |
 
 ## Slots
 

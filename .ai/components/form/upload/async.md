@@ -85,33 +85,34 @@ Available inside the slot:
 
 ## Attributes
 
-| Attribute   | Type                        | Default     | Description                                                    |
-|-------------|-----------------------------|-------------|----------------------------------------------------------------|
-| route       | string **required**         | —           | Named route or URL the chunks are posted to                    |
-| method      | string                      | 'POST'      | HTTP method used for every chunk                               |
-| label       | string\|ComponentSlot\|null | null        | Label text displayed above the drop area                       |
-| hint        | string\|ComponentSlot\|null | null        | Hint text displayed below the drop area                        |
-| title       | string\|null                | translation | Placeholder title inside the drop area                         |
-| description | string\|null                | translation | Placeholder subtitle inside the drop area                      |
-| tip         | string\|ComponentSlot\|null | null        | Extra line under the description, hidden once a file is picked |
-| multiple    | bool                        | false       | Allows multiple file selection                                 |
-| preview     | bool                        | true        | Opens the image lightbox when a thumbnail is clicked           |
-| manual      | bool                        | false       | Stages the files and waits for the Send button                 |
-| sortable    | bool                        | false       | Lets the user drag the tiles into a new order, with `multiple` |
-| disabled    | bool                        | false       | Blocks drop, click and keyboard                                |
-| limit       | int\|null                   | null        | Maximum number of files, only meaningful with `multiple`       |
-| max-size    | int\|null                   | config      | Maximum megabytes per file, also enforced by the handler       |
-| accept      | string\|null                | config      | Mime/extension filter (e.g. `image/*,.pdf`)                    |
-| files       | array\|Collection\|null     | null        | Pre-existing files, same shape as the bound value              |
-| height      | string\|null                | 'min-h-48'  | Tailwind min-height of the drop area                           |
-| columns     | int\|null                   | 6           | Maximum grid columns, clamped to 1..6                          |
-| chunk-size  | int\|null                   | config      | Bytes per chunk                                                |
-| concurrency | int\|null                   | config      | Chunks uploaded in parallel, per component                     |
-| retries     | int\|null                   | config      | Attempts per chunk on transient failures                       |
-| headers     | array\|null                 | null        | Extra HTTP headers. The CSRF token is injected automatically   |
-| footer      | ComponentSlot\|null         | null        | Replaces the built-in Send/Clear footer of manual mode         |
-| tile        | ComponentSlot\|null         | null        | Content rendered inside every tile, see Tile Slot              |
-| error       | string\|bool\|null          | translation | Component-level fallback error message                         |
+| Attribute   | Type                        | Default     | Description                                                                                      |
+|-------------|-----------------------------|-------------|--------------------------------------------------------------------------------------------------|
+| route       | string **required**         | —           | Named route or URL the chunks are posted to                                                      |
+| method      | string                      | 'POST'      | HTTP method used for every chunk                                                                 |
+| label       | string\|ComponentSlot\|null | null        | Label text displayed above the drop area                                                         |
+| hint        | string\|ComponentSlot\|null | null        | Hint text displayed below the drop area                                                          |
+| title       | string\|null                | translation | Placeholder title inside the drop area                                                           |
+| description | string\|null                | translation | Placeholder subtitle inside the drop area                                                        |
+| tip         | string\|ComponentSlot\|null | null        | Extra line under the description, hidden once a file is picked                                   |
+| multiple    | bool                        | false       | Allows multiple file selection                                                                   |
+| preview     | bool                        | true        | Opens the image lightbox when a thumbnail is clicked                                             |
+| manual      | bool                        | false       | Stages the files and waits for the Send button                                                   |
+| sortable    | bool                        | false       | Lets the user drag the tiles into a new order, with `multiple`                                   |
+| disabled    | bool                        | false       | Blocks drop, click and keyboard                                                                  |
+| required    | bool                        | false       | Marks the label with a red asterisk. Validate it on the server, the browser does not enforce it. |
+| limit       | int\|null                   | null        | Maximum number of files, only meaningful with `multiple`                                         |
+| max-size    | int\|null                   | config      | Maximum megabytes per file, also enforced by the handler                                         |
+| accept      | string\|null                | config      | Mime/extension filter (e.g. `image/*,.pdf`)                                                      |
+| files       | array\|Collection\|null     | null        | Pre-existing files, same shape as the bound value                                                |
+| height      | string\|null                | 'min-h-48'  | Tailwind min-height of the drop area                                                             |
+| columns     | int\|null                   | 6           | Maximum grid columns, clamped to 1..6                                                            |
+| chunk-size  | int\|null                   | config      | Bytes per chunk                                                                                  |
+| concurrency | int\|null                   | config      | Chunks uploaded in parallel, per component                                                       |
+| retries     | int\|null                   | config      | Attempts per chunk on transient failures                                                         |
+| headers     | array\|null                 | null        | Extra HTTP headers. The CSRF token is injected automatically                                     |
+| footer      | ComponentSlot\|null         | null        | Replaces the built-in Send/Clear footer of manual mode                                           |
+| tile        | ComponentSlot\|null         | null        | Content rendered inside every tile, see Tile Slot                                                |
+| error       | string\|bool\|null          | translation | Component-level fallback error message                                                           |
 
 ## Slots
 

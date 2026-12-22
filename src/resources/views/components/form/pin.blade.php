@@ -11,7 +11,7 @@
 
 <div>
     @if ($label)
-        <x-dynamic-component :component="TallStackUi::prefix('label')" scope="form.pin.label" :$label :$error />
+        <x-dynamic-component :component="TallStackUi::prefix('label')" scope="form.pin.label" :$label :$error :required="$attributes->get('required', false)" />
     @endif
     <div x-data="tallstackui_formPin(
              {!! $entangle !!},

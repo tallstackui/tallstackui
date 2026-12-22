@@ -50,18 +50,19 @@ it, rather than repeated under every option. `<x-radio.group>` centralises it on
 
 ## Attributes
 
-| Attribute  | Type                        | Default   | Description                                                                     |
-|------------|-----------------------------|-----------|---------------------------------------------------------------------------------|
-| label      | string\|ComponentSlot\|null | null      | Label text displayed next to the radio button                                   |
-| xs         | string\|null                | null      | Sets radio size to extra small when present                                     |
-| sm         | string\|null                | null      | Sets radio size to small when present                                           |
-| md         | string\|null                | null      | Sets radio size to medium (default) when present                                |
-| lg         | string\|null                | null      | Sets radio size to large when present                                           |
-| position   | string\|null                | 'right'   | Label position relative to the radio button: 'left' or 'right'                  |
-| color      | string\|null                | 'primary' | Color theme for the radio button (e.g., 'primary', 'secondary', 'red', 'green') |
-| invalidate | bool\|null                  | null      | Prevents displaying validation error messages                                   |
-| disabled   | bool                        | false     | Locks the radio. The value is not submitted.                                    |
-| readonly   | bool                        | false     | Locks the radio. The value is still submitted.                                  |
+| Attribute  | Type                        | Default   | Description                                                                                            |
+|------------|-----------------------------|-----------|--------------------------------------------------------------------------------------------------------|
+| label      | string\|ComponentSlot\|null | null      | Label text displayed next to the radio button                                                          |
+| xs         | string\|null                | null      | Sets radio size to extra small when present                                                            |
+| sm         | string\|null                | null      | Sets radio size to small when present                                                                  |
+| md         | string\|null                | null      | Sets radio size to medium (default) when present                                                       |
+| lg         | string\|null                | null      | Sets radio size to large when present                                                                  |
+| position   | string\|null                | 'right'   | Label position relative to the radio button: 'left' or 'right'                                         |
+| color      | string\|null                | 'primary' | Color theme for the radio button (e.g., 'primary', 'secondary', 'red', 'green')                        |
+| invalidate | bool\|null                  | null      | Prevents displaying validation error messages                                                          |
+| disabled   | bool                        | false     | Locks the radio. The value is not submitted.                                                           |
+| readonly   | bool                        | false     | Locks the radio. The value is still submitted.                                                         |
+| required   | bool                        | false     | Forwarded to the radio. The option gets no asterisk; use `<x-radio.group required>` to mark the group. |
 
 ## Colors
 

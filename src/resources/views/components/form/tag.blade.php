@@ -7,7 +7,7 @@
 @endif
 
 <x-dynamic-component :component="TallStackUi::prefix('wrapper.input')" :$id :$property :$error :$label :$hint
-                     :$invalidate>
+                     :$invalidate :required="$attributes->get('required', false)">
     <div x-data="tallstackui_formTag({!! $entangle !!}, @js($limit), @js($lazy), @js($prefix), @js($livewire), @js($property), @js($value), @js($options), @js($listable), @js($disabled), @js($readonly))"
          x-cloak
          @if ($listable) x-ref="anchor" @endif
@@ -52,6 +52,7 @@
                    @endif
                    x-model="tag"
                    x-ref="input"
+                   @if ($attributes->get('required', false)) x-bind:required="!model?.length" @endif
                    enterkeyhint="done">
         </div>
         <button type="button"

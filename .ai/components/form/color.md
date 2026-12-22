@@ -45,6 +45,7 @@ A color picker component with two modes: a full Tailwind CSS palette picker with
 | excluded-step  | string\|array\|null         | null    | Tailwind shade step(s) to exclude from the palette (e.g., '50', '950'). Only works with `picker`                                 |
 | disabled       | bool                        | false   | Locks the input and the palette. The value is not submitted.                                                                     |
 | readonly       | bool                        | false   | Locks the input and the palette. The value is still submitted.                                                                   |
+| required       | bool                        | false   | Marks the label with a red asterisk and forwards `required` to the input.                                                        |
 
 ## Alpine.js Events
 
