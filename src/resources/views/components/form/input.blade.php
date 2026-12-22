@@ -3,7 +3,7 @@
 @endphp
 
 <x-dynamic-component :component="TallStackUi::prefix('wrapper.input')" :$id :$property :$error :$label :$hint
-                     :$invalidate :floatable="$attributes->get('floatable', false)">
+                     :$invalidate :required="$attributes->get('required', false)" :floatable="$attributes->get('floatable', false)">
     @if ($addon)
         <div @class([
             $customization['input.addon.wrapper'],

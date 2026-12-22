@@ -38,7 +38,7 @@
         <div hidden x-ref="params">{{ TallStackUi::blade()->json($request['params']) }}</div>
     @endif
     @if ($label && !$side)
-        <x-dynamic-component :component="TallStackUi::prefix('label')" scope="form.select-styled.label" :$label :$error />
+        <x-dynamic-component :component="TallStackUi::prefix('label')" scope="form.select-styled.label" :$label :$error :required="$required && !$attributes->has('unmarked')" />
     @endif
     <div class="relative" x-on:click.outside="show = false">
         <button type="button"

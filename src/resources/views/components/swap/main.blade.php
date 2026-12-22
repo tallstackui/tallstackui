@@ -9,6 +9,7 @@
                      :$label
                      :$hint
                      :$invalidate
+                     :required="$attributes->get('required', false)"
                      :wrapper="$customization['wrapper']">
     <div x-data="tallstackui_swap(
             {!! $entangle !!},

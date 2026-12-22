@@ -19,6 +19,7 @@ class Component extends TallStackUiComponent implements Customization
         public ?bool $invalidate = null,
         public ?bool $error = false,
         public ?bool $clearable = null,
+        public ?bool $required = false,
     ) {
         $this->invalidate ??= config('ts-ui.invalidate_global') ?? false;
     }

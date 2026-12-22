@@ -17,7 +17,8 @@ class Component extends TallStackUiComponent implements Customization
         public ?string $id = null,
         public ?string $label = null,
         public ?bool $error = false,
-        public ?bool $invalidate = null
+        public ?bool $invalidate = null,
+        public ?bool $required = false,
     ) {
         //
     }

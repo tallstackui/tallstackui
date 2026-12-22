@@ -29,6 +29,7 @@
                          :alternative="$property"
                          :disabled="$disabled"
                          :readonly="$readonly"
+                         :required="$attributes->get('required', false)"
                          floatable
                          x-ref="input"
                          x-model="search"

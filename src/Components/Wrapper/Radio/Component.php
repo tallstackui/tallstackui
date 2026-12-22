@@ -5,11 +5,14 @@ namespace TallStackUi\Components\Wrapper\Radio;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\View\ComponentSlot;
+use TallStackUi\Attributes\PassThroughRuntime;
 use TallStackUi\Attributes\SoftCustomization;
 use TallStackUi\Customization\Contracts\Customization;
+use TallStackUi\Support\Runtime\Components\LabelRuntime;
 use TallStackUi\TallStackUiComponent;
 
 #[SoftCustomization('wrapper.radio')]
+#[PassThroughRuntime(LabelRuntime::class)]
 class Component extends TallStackUiComponent implements Customization
 {
     /** Container key holding the properties whose error is already on the page. */
@@ -24,6 +27,7 @@ class Component extends TallStackUiComponent implements Customization
         public ?bool $invalidate = null,
         public ?bool $error = false,
         public ?bool $locked = false,
+        public ?bool $required = false,
     ) {
         $this->invalidate ??= config('ts-ui.invalidate_global') ?? false;
     }
@@ -47,6 +51,7 @@ class Component extends TallStackUiComponent implements Customization
                 'wrapper' => 'relative inline-flex cursor-pointer items-start',
                 'text' => 'dark:text-dark-400 cursor-pointer items-center text-sm font-medium text-gray-700',
                 'error' => 'text-red-600 dark:text-red-500',
+                'asterisk' => 'font-bold text-red-500 not-italic',
                 'spacing' => [
                     'left' => 'mr-2',
                     'right' => 'ml-2',
