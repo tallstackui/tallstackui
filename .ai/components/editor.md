@@ -283,6 +283,8 @@ The sanitizer strips tags, attributes and style properties outside the configure
 
 `href` and `src` are additionally checked by scheme: `javascript:`, `vbscript:` and `data:` are dropped — `data:image/` stays allowed on an `img` src — with whitespace stripped before the check, so an entity-obfuscated scheme does not slip past. The link dialog refuses the same schemes.
 
+The `id` and `name` of form controls and images are always dropped, whitelisted or not: a `<form>` exposes its controls as properties of the same name, which would hide its own content from the sanitizer.
+
 Markdown mode is not the safer path it reads as: Markdown permits raw HTML. The parser refuses to emit any it finds, and the sanitizer runs over the result anyway. Both are defense in depth.
 
 **Sanitize the content on the server before persisting it and before rendering it back.** Use `mews/purifier`, `HTMLPurifier` or an equivalent, and sanitize the HTML your Markdown renderer produces. Nothing the browser does can be trusted by the time it reaches a database.
