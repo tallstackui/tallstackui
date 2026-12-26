@@ -3,7 +3,7 @@
 namespace TallStackUi\Support\Blade;
 
 use Exception;
-use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Js;
 use Illuminate\View\ComponentAttributeBag;
 use Livewire\WireDirective;
 
@@ -47,18 +47,15 @@ class Wireable
     public function entangle(bool $defer = false): string
     {
         if (! ($wire = $this->wire()) instanceof WireDirective) {
-            return Blade::render('null');
+            return 'null';
         }
 
-        $property = $wire->value();
+        // The property may carry a key written by the browser, so it never goes
+        // through the Blade compiler. Blade has already escaped the attribute,
+        // and encoding it as is would point `R&D` to the `R&amp;D` key.
+        $entangle = '$wire.entangle('.Js::from(htmlspecialchars_decode($wire->value(), ENT_QUOTES)).')';
 
-        if ($defer) {
-            return Blade::render("\$wire.entangle('{$property}')");
-        }
-
-        return $wire->hasModifier('live') || $wire->hasModifier('blur')
-            ? Blade::render("\$wire.entangle('{$property}').live")
-            : Blade::render("\$wire.entangle('{$property}')");
+        return ! $defer && ($wire->hasModifier('live') || $wire->hasModifier('blur')) ? $entangle.'.live' : $entangle;
     }
 
     // This is a helper function commonly used in Blade
