@@ -241,7 +241,7 @@ it('places inter-row dividers via a general-sibling selector keyed on the visibi
     HTML;
 
     expect($component)->render()
-        ->toContain('[&>[data-list-on]~[data-list-on]]:border-t');
+        ->toContainClass('[&>[data-list-on]~[data-list-on]]:border-t');
 });
 
 it('does not key inter-row dividers on the adjacent-sibling combinator', function () {

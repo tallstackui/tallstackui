@@ -230,3 +230,12 @@ expect()->extend('render', function (array $data = []): Expectation {
 
     return $this; // @phpstan-ignore-line
 });
+
+// Laravel 13.49 started to encode the output of @class, so the class
+// is compared the way the browser reads it, on any version.
+expect()->extend('toContainClass', function (string $class): Expectation {
+    /** @var Expectation $this */
+    expect(html_entity_decode($this->value))->toContain($class);
+
+    return $this; // @phpstan-ignore-line
+});

@@ -15,6 +15,20 @@ Single navigation item:
 <x-side-bar.item text="Dashboard" route="/dashboard" icon="home" />
 ```
 
+Item linking to a named route:
+
+```blade
+<x-side-bar.item text="Create user" route="users.create" icon="user-plus" />
+```
+
+The name is resolved to its URL, for the link and for `smart`. A value that is not a named
+route, such as a path or a URL, is kept as given. A route with required parameters cannot be
+resolved from its name alone, so pass the URL through the `route()` helper:
+
+```blade
+<x-side-bar.item text="Profile" :route="route('users.show', $user)" icon="user" />
+```
+
 Item with badge:
 
 ```blade
@@ -86,18 +100,18 @@ TallStackUi::customize()
 
 ## Attributes
 
-| Attribute   | Type               | Default | Description                                                             |
-|-------------|--------------------|---------|-------------------------------------------------------------------------|
-| text        | string\|null       | null    | Display label for the navigation item                                   |
-| route       | string\|null       | null    | URL or named route. Used for `href` and for smart active-state matching |
-| href        | string\|null       | null    | Raw URL link (skips route matching, bypasses `wire:navigate`)           |
-| match       | string\|null       | null    | Route name pattern for `routeIs()` active-state matching                |
-| icon        | slot\|string\|null | null    | Heroicon name or a custom slot for the item icon                        |
-| badge       | slot\|string\|null | null    | Badge content displayed next to the item text                           |
-| badge-color | string\|null       | 'red'   | Color of the badge component                                            |
-| current     | bool\|null         | null    | Forces the item to display as active                                    |
-| opened      | bool\|null         | null    | When used as a group, starts in the expanded state                      |
-| visible     | Closure\|bool      | true    | Controls whether the item is rendered                                   |
+| Attribute   | Type               | Default | Description                                                                                               |
+|-------------|--------------------|---------|-----------------------------------------------------------------------------------------------------------|
+| text        | string\|null       | null    | Display label for the navigation item                                                                     |
+| route       | string\|null       | null    | URL, path or named route without required parameters. Used for `href` and for smart active-state matching |
+| href        | string\|null       | null    | Raw URL link (skips route matching, bypasses `wire:navigate`)                                             |
+| match       | string\|null       | null    | Route name pattern for `routeIs()` active-state matching                                                  |
+| icon        | slot\|string\|null | null    | Heroicon name or a custom slot for the item icon                                                          |
+| badge       | slot\|string\|null | null    | Badge content displayed next to the item text                                                             |
+| badge-color | string\|null       | 'red'   | Color of the badge component                                                                              |
+| current     | bool\|null         | null    | Forces the item to display as active                                                                      |
+| opened      | bool\|null         | null    | When used as a group, starts in the expanded state                                                        |
+| visible     | Closure\|bool      | true    | Controls whether the item is rendered                                                                     |
 
 ## Slots
 

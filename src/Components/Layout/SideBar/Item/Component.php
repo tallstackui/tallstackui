@@ -28,6 +28,10 @@ class Component extends TallStackUiComponent implements Customization
         public Closure|bool $visible = true,
     ) {
         $this->visible = value($this->visible);
+
+        if ($this->route && Route::has($this->route)) {
+            $this->route = rescue(fn () => route($this->route), $this->route, false);
+        }
     }
 
     public function blade(): View
@@ -108,7 +112,7 @@ class Component extends TallStackUiComponent implements Customization
                 return url($this->route) === url(request()->url());
             }
 
-            $route = Route::getCurrentRoute();
+            $route = Route::current();
 
             // Error views have no current route, and a route declared without ->name()
             // has no name to feed back into the route() helper. Both would throw and
@@ -121,8 +125,9 @@ class Component extends TallStackUiComponent implements Customization
             // route created in the route helper: route('dashboard')
             return $this->route === route(
                 $name,
-                // This is necessary to correctly resolve routes of a view type
-                $route->getActionMethod() === "\Illuminate\Routing\ViewController" ? [] : $route->parameters()
+                // Route::view() carries its view, data, status and headers as parameters,
+                // and route() would append them to the URL as a query string.
+                Arr::only($route->parameters(), $route->parameterNames())
             );
         }
 
