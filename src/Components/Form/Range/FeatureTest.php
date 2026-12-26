@@ -141,8 +141,8 @@ it('can render dual with colors', function (string $color) {
 
     expect("<x-range dual color=\"$color\" />")
         ->render()
-        ->toContain('[&::-webkit-slider-thumb]:bg-'.$expected)
-        ->toContain('[&::-moz-range-thumb]:bg-'.$expected);
+        ->toContainClass('[&::-webkit-slider-thumb]:bg-'.$expected)
+        ->toContainClass('[&::-moz-range-thumb]:bg-'.$expected);
 })->with(colorsDataset());
 
 it('paints the dual filled track with the component color')
@@ -293,6 +293,6 @@ it('keeps the palette defaults the published color class did not mention', funct
 it('keeps the packaged palette when no color class was published')
     ->expect('<x-range dual color="red" />')
     ->render()
-    ->toContain('[&::-webkit-slider-thumb]:bg-red-500')
-    ->toContain('[&::-moz-range-thumb]:bg-red-500')
+    ->toContainClass('[&::-webkit-slider-thumb]:bg-red-500')
+    ->toContainClass('[&::-moz-range-thumb]:bg-red-500')
     ->toContain('bg-red-500');

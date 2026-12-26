@@ -286,13 +286,13 @@ it('hands the seam over to the checked option instead of overlapping borders')
     ->expect('<x-radio.group :options="$options" />')
     ->render(['options' => [['label' => 'Startup', 'value' => 'startup'], ['label' => 'Business', 'value' => 'business']]])
     ->toContain('last:border-b has-checked:border-b')
-    ->toContain('[&:has(:checked)+*]:border-t-0');
+    ->toContainClass('[&:has(:checked)+*]:border-t-0');
 
 it('hands the seam over to the checked option on the inline variant')
     ->expect('<x-radio.group inline :options="$options" />')
     ->render(['options' => [['label' => 'Monthly', 'value' => 'monthly'], ['label' => 'Yearly', 'value' => 'yearly']]])
     ->toContain('last:border-r has-checked:border-r')
-    ->toContain('[&:has(:checked)+*]:border-l-0');
+    ->toContainClass('[&:has(:checked)+*]:border-l-0');
 
 it('points the label at the input when an id is given')
     ->expect('<x-radio.group id="plans" :options="$options" />')
