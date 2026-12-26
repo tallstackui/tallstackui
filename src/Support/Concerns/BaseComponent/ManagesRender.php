@@ -24,7 +24,7 @@ trait ManagesRender
             $this->setup($this->data());
         }
 
-        return function (array $data): View|string {
+        return function (array $data): View {
             $factory = $this->factory();
             $shared = $factory->getShared();
 
