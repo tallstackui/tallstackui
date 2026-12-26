@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
@@ -62,4 +63,13 @@ it('embeds the server-side message as the alpine fallback for non-livewire usage
     expect('<x-error property="email" />')
         ->render()
         ->toContain('Invalid email.');
+});
+
+it('cannot leave the javascript string through the property', function () {
+    View::share('errors', new ViewErrorBag);
+
+    $html = Blade::render('<x-error :property="$property" />', ['property' => "'),alert(1),('"]);
+
+    // What Alpine evaluates is the attribute after the browser decodes it.
+    expect(html_entity_decode($html, ENT_QUOTES))->not->toContain("'),alert(1)");
 });
