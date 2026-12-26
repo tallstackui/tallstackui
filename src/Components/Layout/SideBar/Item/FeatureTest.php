@@ -175,3 +175,34 @@ it('keeps a route that is not a resolvable name as given', function (string $rou
     'unknown name' => 'users.unknown',
     'name with a required parameter' => 'users.show',
 ]);
+
+it('matches on a view route', function (string $uri, string $visit, array $parameters) {
+    Route::get('/home', fn (): string => '')->name('home');
+    Route::view($uri, 'welcome')->name('page');
+
+    // The view route stays as the current one after the request.
+    $this->get($visit)->assertOk();
+
+    $html = Blade::render(<<<'HTML'
+    <x-side-bar smart>
+        <x-side-bar.item text="Page" :route="route('page', $parameters)" />
+        <x-side-bar.item text="Home" :route="route('home')" />
+    </x-side-bar>
+    HTML, ['parameters' => $parameters]);
+
+    // The sidebar renders its slot twice, for the mobile drawer and for the desktop panel.
+    expect(substr_count($html, 'aria-current="page"'))->toBe(2);
+})->with([
+    'without parameters' => ['/reports', '/reports', []],
+    'with a required parameter' => ['/reports/{report}', '/reports/5', ['report' => 5]],
+]);
+
+it('does not match a view route visited with another parameter', function () {
+    Route::view('/reports/{report}', 'welcome')->name('page');
+
+    $this->get('/reports/5')->assertOk();
+
+    expect('<x-side-bar smart><x-side-bar.item text="Page" :route="route(\'page\', 6)" /></x-side-bar>')
+        ->render()
+        ->not->toContain('aria-current="page"');
+});
