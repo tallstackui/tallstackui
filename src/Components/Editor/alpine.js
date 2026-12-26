@@ -796,6 +796,15 @@ export default (options) => ({
 
     template.innerHTML = raw;
 
+    // A form exposes its controls as properties named after them, shadowing
+    // the native childNodes and nodeType the walk below relies on.
+    const controls = 'button, fieldset, img, input, object, output, select, textarea';
+
+    for (const control of template.content.querySelectorAll(controls)) {
+      control.removeAttribute('id');
+      control.removeAttribute('name');
+    }
+
     const {
       allowed_tags: tags,
       allowed_attributes: attributes,

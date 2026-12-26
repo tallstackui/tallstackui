@@ -9,7 +9,7 @@ use TallStackUi\Attributes\SkipDebug;
 
 trait ManagesOutput
 {
-    private function output(View $view, array $data): View|string
+    private function output(View $view, array $data): View
     {
         $config = collect(config('ts-ui'));
         $debug = collect($config->get('debug', []));
@@ -44,15 +44,12 @@ trait ManagesOutput
                 || ! collect($reflection->getProperty($key)->getAttributes())->contains(fn (ReflectionAttribute $attribute) => $attribute->getName() === SkipDebug::class);
         })->toArray();
 
-        $attributes = $this->view('ts-ui::components.debug.attributes', ['data' => $data])->render();
-
-        return <<<blade
-            <x-ts-ui::debug>
-                {$view->render()}
-                <x-slot:code>
-                    $attributes
-                </x-slot:code>
-            </x-ts-ui::debug>
-        blade;
+        // A string would be compiled as Blade, and with it the data already
+        // rendered. Laravel merges the component data over these keys, hence
+        // the names no component uses.
+        return $this->view('ts-ui::components.debug.index', [
+            'debugOutput' => $view->render(),
+            'debugDetails' => $this->view('ts-ui::components.debug.attributes', ['data' => $data])->render(),
+        ]);
     }
 }

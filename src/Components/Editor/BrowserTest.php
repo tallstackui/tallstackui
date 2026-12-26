@@ -1145,6 +1145,37 @@ class BrowserTest extends BrowserTestCase
     }
 
     #[Test]
+    public function can_sanitize_a_form_shadowing_its_own_properties(): void
+    {
+        // A form exposes its controls by name, so childNodes and nodeType stop
+        // being the native ones and the walk used to skip the whole subtree.
+        Livewire::visit(new class extends LivewireComponent
+        {
+            public string $content = <<<'HTML'
+            <form><select name="childNodes"></select><input name="nodeType"><p onclick="alert(1)">one</p></form>
+            <form><select id="childNodes"></select><img id="nodeType"><p onclick="alert(1)">two</p></form>
+            <form><output name="childNodes"></output><output name="childNodes"></output><output name="nodeType"></output><p onclick="alert(1)">three</p></form>
+            <form><fieldset name="childNodes"></fieldset><fieldset name="childNodes"></fieldset><fieldset name="nodeType"></fieldset><p onclick="alert(1)">four</p></form>
+            <form><object name="childNodes"></object><object name="childNodes"></object><object name="nodeType"></object><p onclick="alert(1)">five</p></form>
+            <form><button name="childNodes"></button><button name="childNodes"></button><textarea name="nodeType"></textarea><p onclick="alert(1)">six</p></form>
+            HTML;
+
+            public function render(): string
+            {
+                return <<<'HTML'
+                <div>
+                    <x-editor wire:model="content" />
+                </div>
+                HTML;
+            }
+        })
+            ->waitUntil($this->booted())
+            ->assertScript("document.querySelectorAll('[dusk=tallstackui_editor_editable] form').length", 0)
+            ->assertScript("document.querySelectorAll('[dusk=tallstackui_editor_editable] [onclick]').length", 0)
+            ->assertScript("document.querySelectorAll('[dusk=tallstackui_editor_editable] p').length", 6);
+    }
+
+    #[Test]
     public function can_sanitize_a_javascript_link_on_boot(): void
     {
         // The attribute whitelist keeps href; the scheme is what carries the
