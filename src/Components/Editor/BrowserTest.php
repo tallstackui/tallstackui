@@ -1176,6 +1176,34 @@ class BrowserTest extends BrowserTestCase
     }
 
     #[Test]
+    public function can_sanitize_a_javascript_link_hidden_behind_a_control_character(): void
+    {
+        Livewire::visit(new class extends LivewireComponent
+        {
+            public string $content = '';
+
+            public function mount(): void
+            {
+                $this->content = collect([...range(0x01, 0x08), ...range(0x0E, 0x1F)])
+                    ->map(fn (int $code): string => sprintf('<p><a href="&#x%02x;javascript:alert(1)">foo</a></p>', $code))
+                    ->implode('');
+            }
+
+            public function render(): string
+            {
+                return <<<'HTML'
+                <div>
+                    <x-editor wire:model="content" />
+                </div>
+                HTML;
+            }
+        })
+            ->waitUntil($this->booted())
+            ->waitUntil("document.querySelectorAll('[dusk=tallstackui_editor_editable] a').length === 26")
+            ->assertScript("document.querySelectorAll('[dusk=tallstackui_editor_editable] a[href]').length", 0);
+    }
+
+    #[Test]
     public function can_sanitize_a_javascript_link_on_boot(): void
     {
         // The attribute whitelist keeps href; the scheme is what carries the
@@ -1729,6 +1757,40 @@ class BrowserTest extends BrowserTestCase
             ->click('@tallstackui_editor_link')
             ->pause(600)
             ->type('#content-link-url', 'javascript:alert(1)')
+            ->pause(300)
+            ->assertScript(
+                "document.querySelector('[dusk=tallstackui_editor_link_insert]').disabled",
+                true
+            );
+    }
+
+    #[Test]
+    public function cannot_insert_a_javascript_link_hidden_behind_a_control_character(): void
+    {
+        Livewire::visit(new class extends LivewireComponent
+        {
+            public string $content = '<p>foo</p>';
+
+            public function render(): string
+            {
+                return <<<'HTML'
+                <div>
+                    <x-editor wire:model="content" />
+                </div>
+                HTML;
+            }
+        })
+            ->waitUntil($this->booted())
+            ->tap(fn (Browser $browser) => $browser->script($this->selectAll()))
+            ->click('@tallstackui_editor_link')
+            ->pause(600)
+            ->type('#content-link-url', 'https://example.com')
+            ->waitUntil("document.querySelector('[dusk=tallstackui_editor_link_insert]').disabled === false")
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                const input = document.querySelector('#content-link-url');
+                input.value = '\u0001javascript:alert(1)';
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            JS))
             ->pause(300)
             ->assertScript(
                 "document.querySelector('[dusk=tallstackui_editor_link_insert]').disabled",

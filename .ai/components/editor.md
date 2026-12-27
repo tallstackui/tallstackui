@@ -281,7 +281,7 @@ The cost is that nothing else about the editor reacts to the server either. Chan
 
 The sanitizer strips tags, attributes and style properties outside the configured whitelist. It runs over pasted markup and over any HTML arriving from the bound property, including the value the editor boots with: setting `innerHTML` never runs a `<script>`, but it does fire an `<img onerror>`, and stored content is the path that reaches every reader. It is defense in depth, not the defense.
 
-`href` and `src` are additionally checked by scheme: `javascript:`, `vbscript:` and `data:` are dropped — `data:image/` stays allowed on an `img` src — with whitespace stripped before the check, so an entity-obfuscated scheme does not slip past. The link dialog refuses the same schemes.
+`href` and `src` are additionally checked by scheme: `javascript:`, `vbscript:` and `data:` are dropped — `data:image/` stays allowed on an `img` src — with whitespace and control characters stripped before the check, so an entity-obfuscated scheme (`&#x01;javascript:`) does not slip past. The link dialog refuses the same schemes.
 
 The `id` and `name` of form controls and images are always dropped, whitelisted or not: a `<form>` exposes its controls as properties of the same name, which would hide its own content from the sanitizer.
 

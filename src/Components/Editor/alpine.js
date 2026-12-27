@@ -111,7 +111,11 @@ const FILLERS = ['', '<br>', '<p><br></p>', '<div><br></div>'];
 
 const seeded = (html) => (html === '' ? '<br>' : html);
 
-const compacted = (value) => String(value).replace(/\s/g, '').toLowerCase();
+// The URL parser drops the control characters leading a URL, and \s misses them.
+const compacted = (value) =>
+  String(value)
+    .replace(/[\s\p{Cc}]/gu, '')
+    .toLowerCase();
 
 const dangerous = (value) => /^(javascript|vbscript|data):/.test(compacted(value));
 
